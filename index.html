@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FIRSTFOLD | Resume Builder</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <h1>FIRST<span>FOLD.</span></h1>
+        <p>Build your first impression.</p>
+    </div>
+
+    <button id="downloadBtn"
+            class="download-btn"
+            type="button"
+            onclick="downloadResume()">
+        ↓ Download Resume
+    </button>
+</header>
+
+
+<main class="container">
+
+    <!-- LEFT SIDE: EDITOR -->
+
+    <section class="editor">
+
+        <div class="intro">
+            <h2>Create your resume</h2>
+            <p>Fill in your details and see your resume update live.</p>
+        </div>
+
+
+        <!-- RESUME COLOUR -->
+
+        <div class="form-card">
+
+            <h3>Resume Colour</h3>
+
+            <div class="colour-options">
+
+                <button type="button"
+                        class="colour active"
+                        style="--colour:#dce8df"
+                        title="Sage Green"
+                        onclick="changeColour('#dce8df','#466454',this)">
+                </button>
+
+                <button type="button"
+                        class="colour"
+                        style="--colour:#dce7f2"
+                        title="Soft Blue"
+                        onclick="changeColour('#dce7f2','#405d78',this)">
+                </button>
+
+                <button type="button"
+                        class="colour"
+                        style="--colour:#e9e0f2"
+                        title="Lavender"
+                        onclick="changeColour('#e9e0f2','#67547c',this)">
+                </button>
+
+                <button type="button"
+                        class="colour"
+                        style="--colour:#f1e7d9"
+                        title="Beige"
+                        onclick="changeColour('#f1e7d9','#78634c',this)">
+                </button>
+
+                <button type="button"
+                        class="colour"
+                        style="--colour:#f3dfe2"
+                        title="Soft Pink"
+                        onclick="changeColour('#f3dfe2','#865b64',this)">
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONAL DETAILS -->
+
+        <div class="form-card">
+
+            <h3>01. Personal Details</h3>
+
+            <label for="fullName">Full Name</label>
+
+            <input type="text"
+                   id="fullName"
+                   placeholder="Enter your full name"
+                   oninput="updateResume()">
+
+
+            <label for="jobTitle">
+                Professional Title
+            </label>
+
+            <input type="text"
+                   id="jobTitle"
+                   placeholder="Computer Science Student"
+                   oninput="updateResume()">
+
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+                   id="email"
+                   placeholder="name@gmail.com"
+                   oninput="validateEmail(); updateResume()">
+
+            <p id="emailError"
+               class="error-message"></p>
+
+            <p class="tip">
+                Tip: Include the @ symbol in your email address.
+            </p>
+
+
+            <label for="phone">Phone Number</label>
+
+            <input type="tel"
+                   id="phone"
+                   placeholder="+91 9876543210"
+                   oninput="updateResume()">
+
+
+            <label for="location">Location</label>
+
+            <input type="text"
+                   id="location"
+                   placeholder="Coimbatore, Tamil Nadu"
+                   oninput="updateResume()">
+
+
+            <!-- EMPTY LINKEDIN FIELD -->
+
+            <label for="linkedin">LinkedIn</label>
+
+            <input type="text"
+                   id="linkedin"
+                   placeholder="Enter your LinkedIn profile link"
+                   autocomplete="off"
+                   oninput="validateLink('linkedin'); updateResume()">
+
+            <p id="linkedinError"
+               class="error-message"></p>
+
+            <p class="tip">
+                Tip: Enter your original LinkedIn profile link.
+                The complete profile URL will appear in blue
+                and underlined in your resume.
+            </p>
+
+
+            <!-- EMPTY GITHUB FIELD -->
+
+            <label for="github">
+                GitHub / Portfolio
+            </label>
+
+            <input type="text"
+                   id="github"
+                   placeholder="Enter your GitHub or portfolio link"
+                   autocomplete="off"
+                   oninput="validateLink('github'); updateResume()">
+
+            <p id="githubError"
+               class="error-message"></p>
+
+            <p class="tip">
+                Tip: Enter your original GitHub or portfolio
+                website link. The complete URL will appear
+                in your resume and will be clickable.
+            </p>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="form-card">
+
+            <h3>02. Professional Summary</h3>
+
+            <label for="summary">About You</label>
+
+            <textarea id="summary"
+                      rows="5"
+                      placeholder="Write a short professional introduction"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Mention your education, strengths
+                and career goals.
+            </p>
+
+        </div>
+
+
+        <!-- EDUCATION -->
+
+        <div class="form-card">
+
+            <h3>03. Education</h3>
+
+            <div id="educationContainer"></div>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addEducation()">
+                + Add Education
+            </button>
+
+        </div>
+
+
+        <!-- EXPERIENCE -->
+
+        <div class="form-card">
+
+            <h3>04. Work Experience / Internship</h3>
+
+            <div id="experienceContainer"></div>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addExperience()">
+                + Add Experience
+            </button>
+
+        </div>
+
+
+        <!-- SKILLS -->
+
+        <div class="form-card">
+
+            <h3>05. Skills</h3>
+
+            <label for="technicalSkills">
+                Technical Skills
+            </label>
+
+            <textarea id="technicalSkills"
+                      rows="5"
+                      placeholder="Python"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Enter one technical skill per line.
+                Each new line becomes a bullet point.
+            </p>
+
+
+            <label for="softSkills">
+                Soft Skills
+            </label>
+
+            <textarea id="softSkills"
+                      rows="5"
+                      placeholder="Communication"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Enter one soft skill per line.
+                Each new line becomes a bullet point.
+            </p>
+
+        </div>
+
+
+        <!-- PROJECTS -->
+
+        <div class="form-card">
+
+            <h3>06. Projects</h3>
+
+            <div id="projectContainer"></div>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="addProject()">
+                + Add Project
+            </button>
+
+        </div>
+
+
+        <!-- ACHIEVEMENTS -->
+
+        <div class="form-card">
+
+            <h3>07. Achievements</h3>
+
+            <label for="achievements">
+                Achievements
+            </label>
+
+            <textarea id="achievements"
+                      rows="5"
+                      placeholder="Participated in a hackathon"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Enter one achievement per line.
+                Each new line becomes a bullet point.
+            </p>
+
+        </div>
+
+
+        <!-- LANGUAGES -->
+
+        <div class="form-card">
+
+            <h3>08. Languages</h3>
+
+            <label for="languages">
+                Known Languages
+            </label>
+
+            <textarea id="languages"
+                      rows="4"
+                      placeholder="English"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Enter one language per line.
+                Each new line becomes a bullet point.
+            </p>
+
+        </div>
+
+
+        <!-- CERTIFICATIONS -->
+
+        <div class="form-card">
+
+            <h3>09. Certifications</h3>
+
+            <label for="certifications">
+                Certifications
+            </label>
+
+            <textarea id="certifications"
+                      rows="4"
+                      placeholder="Python Programming"
+                      oninput="updateResume()"></textarea>
+
+            <p class="tip">
+                Tip: Enter one certification per line.
+                Each new line becomes a bullet point.
+            </p>
+
+        </div>
+
+
+        <!-- SAVE AND RESET -->
+
+        <div class="form-card">
+
+            <h3>Manage Resume</h3>
+
+            <div class="action-buttons">
+
+                <button type="button"
+                        onclick="saveResume()">
+                    Save Details
+                </button>
+
+                <button type="button"
+                        onclick="loadResume()">
+                    Load Saved Details
+                </button>
+
+                <button type="button"
+                        class="reset-btn"
+                        onclick="resetResume()">
+                    Clear Resume
+                </button>
+
+            </div>
+
+            <p id="statusMessage"
+               class="status-message"
+               role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: LIVE PREVIEW -->
+
+    <section class="preview-area">
+
+        <div class="preview-heading">
+
+            <div>
+                <h2>Live Preview</h2>
+                <p>Your resume updates as you type.</p>
+            </div>
+
+            <span class="page-label">
+                A4 Resume
+            </span>
+
+        </div>
+
+
+        <div class="preview-scroll">
+
+            <div id="resume">
+
+                <div class="resume-header">
+
+                    <h1 id="previewName">
+                        YOUR NAME
+                    </h1>
+
+                    <h2 id="previewTitle">
+                        YOUR PROFESSIONAL TITLE
+                    </h2>
+
+                    <div id="previewContact"
+                         class="contact-details">
+                    </div>
+
+                </div>
+
+
+                <div class="resume-body">
+
+                    <div id="previewSummary"></div>
+
+                    <div id="previewEducation"></div>
+
+                    <div id="previewExperience"></div>
+
+                    <div id="previewTechnicalSkills"></div>
+
+                    <div id="previewSoftSkills"></div>
+
+                    <div id="previewProjects"></div>
+
+                    <div id="previewAchievements"></div>
+
+                    <div id="previewLanguages"></div>
+
+                    <div id="previewCertifications"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="download-note">
+            Download your resume directly as a PDF.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    FIRSTFOLD · Resume Builder
+</footer>
+
+</body>
+</html>
