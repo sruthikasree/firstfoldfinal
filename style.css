@@ -1,0 +1,643 @@
+/* =========================================
+   1. GENERAL SETTINGS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #466454;
+    --primary-light: #dce8df;
+    --background: #f3f5f2;
+    --white: #ffffff;
+    --text: #26332c;
+    --secondary-text: #68746d;
+    --border: #e2e7e2;
+    --danger: #d83b3b;
+}
+
+body {
+    font-family: "Open Sans", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+
+/* =========================================
+   2. NAVIGATION
+========================================= */
+
+.navbar {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand h1 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.brand h1 span {
+    color: var(--primary);
+}
+
+.brand p {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-top: 4px;
+}
+
+.download-btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.download-btn:hover {
+    background: #304b3d;
+    transform: translateY(-2px);
+}
+
+.download-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+
+/* =========================================
+   3. MAIN LAYOUT
+========================================= */
+
+.container {
+    width: 95%;
+    max-width: 1500px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.editor {
+    min-width: 0;
+}
+
+.intro {
+    margin-bottom: 22px;
+}
+
+.intro h2 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 26px;
+    margin-bottom: 7px;
+}
+
+.intro p {
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   4. FORM CARDS
+========================================= */
+
+.form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(40,65,50,0.04);
+}
+
+.form-card h3 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 22px;
+    color: var(--primary);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+
+/* =========================================
+   5. INPUTS
+========================================= */
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid #dce2dd;
+    background: #fafbfa;
+    padding: 12px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #26332c;
+    outline: none;
+    transition: 0.2s;
+}
+
+input {
+    min-height: 46px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+    padding: 16px;
+    line-height: 1.7;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(70,100,84,0.10);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a1a8a3;
+    opacity: 1;
+}
+
+
+/* =========================================
+   6. TIPS AND VALIDATION
+========================================= */
+
+.tip {
+    margin-top: 8px;
+    color: #77847c;
+    font-size: 11.5px;
+    line-height: 1.6;
+}
+
+.error-message {
+    display: none;
+    color: var(--danger);
+    font-size: 12px;
+    margin-top: 6px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.error-message.show {
+    display: block;
+}
+
+.invalid-input {
+    border-color: var(--danger);
+    background: #fff8f8;
+}
+
+
+/* =========================================
+   7. COLOUR SELECTION
+========================================= */
+
+.colour-options {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.colour {
+    width: 40px;
+    height: 40px;
+    background: var(--colour);
+    border: 2px solid transparent;
+    border-radius: 50%;
+}
+
+.colour:hover {
+    transform: scale(1.12);
+}
+
+.colour.active {
+    border: 2px solid #384a3f;
+    box-shadow:
+        0 0 0 3px white,
+        0 0 0 5px #aebbb1;
+}
+
+
+/* =========================================
+   8. DYNAMIC ENTRY CARDS
+========================================= */
+
+.entry-card {
+    background: #f8faf8;
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #e7ebe7;
+}
+
+.entry-card label:first-child {
+    margin-top: 0;
+}
+
+.remove-btn {
+    background: #fff0f0;
+    color: #c44343;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.remove-btn:hover {
+    background: #fbdede;
+}
+
+.add-btn {
+    width: 100%;
+    border: 1px dashed var(--primary);
+    background: transparent;
+    color: var(--primary);
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: var(--primary-light);
+}
+
+
+/* =========================================
+   9. MANAGE RESUME
+========================================= */
+
+.action-buttons {
+    display: grid;
+    gap: 10px;
+}
+
+.action-buttons button {
+    border: 1px solid var(--border);
+    background: #f4f7f4;
+    padding: 12px;
+    border-radius: 8px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.action-buttons button:hover {
+    background: var(--primary-light);
+}
+
+.action-buttons .reset-btn {
+    color: #c44343;
+    background: #fff4f4;
+}
+
+.status-message {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--primary);
+}
+
+
+/* =========================================
+   10. PREVIEW AREA
+========================================= */
+
+.preview-area {
+    position: sticky;
+    top: 105px;
+    min-width: 0;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.preview-heading h2 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 22px;
+}
+
+.preview-heading p {
+    font-size: 13px;
+    color: var(--secondary-text);
+    margin-top: 5px;
+}
+
+.page-label {
+    background: white;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+}
+
+.preview-scroll {
+    width: 100%;
+    max-height: calc(100vh - 190px);
+    overflow: auto;
+    padding: 10px 10px 25px;
+}
+
+
+/* =========================================
+   11. A4 RESUME
+========================================= */
+
+#resume {
+    --resume-accent: #466454;
+    --resume-light: #dce8df;
+
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    background: white;
+    color: #26312b;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 8px 28px rgba(30,50,38,0.14);
+    overflow-wrap: anywhere;
+}
+
+.resume-header {
+    background: var(--resume-light);
+    padding: 45px 48px 38px;
+    border-bottom: 4px solid var(--resume-accent);
+}
+
+.resume-header h1 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #27332c;
+    margin-bottom: 10px;
+}
+
+.resume-header h2 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--resume-accent);
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   12. ORIGINAL CLICKABLE LINKS
+
+   IMPORTANT SECTION FOR YOUR REQUEST
+========================================= */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.contact-item {
+    display: block;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.contact-label {
+    font-weight: 700;
+    color: #374151;
+    margin-right: 5px;
+}
+
+.contact-link,
+.contact-link:visited {
+    color: #3676a4;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.contact-link:hover {
+    color: #24567e;
+    text-decoration-thickness: 2px;
+}
+
+.contact-link:focus-visible {
+    outline: 2px solid #3676a4;
+    outline-offset: 3px;
+}
+
+.contact-plain {
+    color: #374151;
+}
+
+
+/* =========================================
+   13. RESUME BODY
+========================================= */
+
+.resume-body {
+    padding: 35px 48px 45px;
+}
+
+.resume-section {
+    margin-bottom: 24px;
+}
+
+.resume-section h3 {
+    font-family: "Montserrat", Arial, sans-serif;
+    color: var(--resume-accent);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #dfe5df;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.resume-section p {
+    font-size: 12px;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+.resume-section ul {
+    margin: 0;
+    padding-left: 19px;
+    list-style-type: disc;
+}
+
+.resume-section li {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-bottom: 4px;
+    padding-left: 3px;
+}
+
+.resume-section li::marker {
+    color: var(--resume-accent);
+}
+
+.resume-entry {
+    margin-bottom: 14px;
+}
+
+.resume-entry:last-child {
+    margin-bottom: 0;
+}
+
+.resume-entry h4 {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.entry-subtitle {
+    color: var(--resume-accent);
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.entry-date {
+    font-size: 11px;
+    color: #69736c;
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.download-note {
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 12px;
+    padding: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #7b857e;
+    font-size: 12px;
+    padding: 25px;
+}
+
+
+/* =========================================
+   15. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 820px;
+    }
+
+    .preview-area {
+        position: static;
+    }
+
+    .preview-scroll {
+        max-height: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .download-btn {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .form-card {
+        padding: 17px;
+    }
+
+    .preview-scroll {
+        overflow-x: auto;
+    }
+
+    #resume {
+        margin-left: 0;
+    }
+}
+
+
+/* =========================================
+   16. PDF EXPORT
+========================================= */
+
+.pdf-export {
+    box-shadow: none !important;
+    margin: 0 !important;
+}
